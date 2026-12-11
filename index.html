@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat™ · Alia Cohan-Finnerty · Status: Transitioning</title>
+<meta name="description" content="A tribute to Alia Cohan-Finnerty, from the whole marketing team. The glue. The heartbeat. The workflow queen.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heartbeat™: Alia Cohan-Finnerty (Status: Transitioning)">
+<meta property="og:description" content="The glue. The heartbeat. The workflow queen. A tribute from the whole marketing team.">
+<meta property="og:url" content="https://emmanemtin-function.github.io/alia-tribute/">
+<meta property="og:image" content="https://emmanemtin-function.github.io/alia-tribute/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Heartbeat™: Alia Cohan-Finnerty (Status: Transitioning)">
+<meta name="twitter:description" content="The glue. The heartbeat. The workflow queen. A tribute from the whole marketing team.">
+<meta name="twitter:image" content="https://emmanemtin-function.github.io/alia-tribute/preview.png">
+<style>
+  :root{
+    --bg:#f4f1e8; --card:#fffdf7; --ink:#10261d; --muted:#5d6f66; --line:#dcd6c5;
+    --green:#1f6f4a; --green2:#0f3d2e; --lime:#c9f26b; --pink:#ff8fb3; --yellow:#ffd84d; --blue:#a9d4ff; --red:#e5484d;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+    background-image:radial-gradient(#d9d3c0 1px,transparent 1px);background-size:22px 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--green)}
+
+  /* app bar */
+  .bar{position:sticky;top:0;z-index:40;background:rgba(255,253,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:14px;height:54px}
+  .logo{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .logo i{font-style:normal;display:inline-block;animation:beat 1.1s infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  .crumb{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spacer{flex:1}
+  .pill{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;white-space:nowrap}
+  .pill.live{background:var(--lime);border-color:#a9d14f;font-weight:700}
+  .pill.dead{background:#ffd9d9;border-color:#e59;color:#900;font-weight:700}
+  nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+  nav.tabs a{font-size:13px;text-decoration:none;color:var(--ink);padding:5px 10px;border-radius:8px;white-space:nowrap}
+  nav.tabs a:hover{background:#ece7d6}
+
+  /* hero */
+  .hero{padding:44px 0 10px}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--green);text-transform:uppercase;letter-spacing:.12em}
+  h1{font-size:clamp(38px,7vw,76px);line-height:1;letter-spacing:-.04em;margin:10px 0 12px;font-weight:900}
+  h1 mark{background:var(--lime);padding:0 .12em;border-radius:.12em}
+  .lede{font-size:clamp(17px,2.2vw,21px);max-width:720px;color:#2c4439}
+  .ecg-wrap{background:#0b1f17;border-radius:16px;padding:12px 14px;margin:24px 0 0;position:relative;border:1px solid #0b1f17;box-shadow:0 10px 0 #cfc9b6}
+  .ecg-wrap canvas{width:100%;height:150px;display:block}
+  .ecg-meta{display:flex;justify-content:space-between;align-items:center;color:#9fe3b6;font-family:var(--mono);font-size:12px;margin-bottom:4px;flex-wrap:wrap;gap:8px}
+  .ecg-meta b{color:#c9f26b;font-size:26px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  button{font-family:var(--sans);font-weight:700;font-size:14px;cursor:pointer;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;box-shadow:0 3px 0 var(--ink);transition:transform .06s,box-shadow .06s}
+  button:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  button.go{background:var(--lime)}
+  button.danger{background:#ffd9d9}
+  button.ghost{box-shadow:none;border-color:var(--line);font-weight:600}
+
+  /* section */
+  section{padding:46px 0 6px}
+  h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin:0 0 4px}
+  h2 small{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0;margin-left:8px;vertical-align:middle}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 0 #e5dfcc}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  .stat .n{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:6px}
+  .stat .src{font-family:var(--mono);font-size:11px;color:var(--green);margin-top:6px}
+  .stat:nth-child(4n+1){background:#f3ffd4}.stat:nth-child(4n+2){background:#ffeaf1}.stat:nth-child(4n+3){background:#e8f3ff}.stat:nth-child(4n+4){background:#fff6cf}
+
+  /* kanban */
+  .board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+  .col{background:#ece7d6;border-radius:14px;padding:10px;min-height:260px}
+  .col h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:2px 4px 10px;display:flex;justify-content:space-between}
+  .col.over{outline:3px dashed var(--green)}
+  .tk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px;cursor:grab;font-size:14px;box-shadow:0 2px 0 #d8d2bf;position:relative}
+  .tk:active{cursor:grabbing}
+  .tk .id{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .tk .tag{display:inline-block;font-size:10px;font-family:var(--mono);padding:1px 6px;border-radius:6px;margin-top:6px;background:var(--lime)}
+  .tk .tag.p{background:var(--pink)}.tk .tag.b{background:var(--blue)}.tk .tag.y{background:var(--yellow)}
+  .tk .mv{position:absolute;right:6px;top:6px;border:none;box-shadow:none;background:#f1ecdc;padding:1px 7px;font-size:12px;border-radius:6px}
+  .shake{animation:shake .4s}
+  @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+  /* map */
+  .mapwrap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  svg#map{width:100%;height:auto;display:block}
+  .edge{stroke:#1f6f4a;stroke-width:2;transition:stroke .3s;stroke-dasharray:none}
+  .broken .edge{stroke:var(--red);stroke-dasharray:5 6}
+  .node rect{fill:#fff;stroke:var(--ink);stroke-width:1.5;rx:10}
+  .node text{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle;font-family:var(--sans)}
+  .node.alia rect{fill:var(--lime);stroke-width:2.5}
+  .node{cursor:pointer}
+  .node:hover rect{fill:#fff7c8}
+  .broken .node:not(.alia) rect{fill:#ffe0e0}
+  .broken .node.alia{opacity:.25}
+  #nodeinfo{font-family:var(--mono);font-size:13px;margin-top:10px;min-height:42px}
+
+  /* plates */
+  .plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:10px}
+  .plate{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;user-select:none}
+  .plate .e{font-size:34px;display:inline-block;animation:wob var(--w,1s) ease-in-out infinite alternate}
+  @keyframes wob{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+  .plate .m{height:6px;background:#e9e3cf;border-radius:3px;margin-top:6px;overflow:hidden}
+  .plate .m i{display:block;height:100%;width:100%;background:var(--green);transition:width .2s,background .2s}
+  .plate.fell .e{animation:none;transform:translateY(10px) rotate(40deg);filter:grayscale(1)}
+  .plate small{font-size:10px;font-family:var(--mono);color:var(--muted)}
+
+  /* gantt */
+  .gantt{overflow-x:auto}
+  .g{min-width:760px;display:grid;grid-template-columns:200px repeat(9,1fr);font-size:12px;border-top:1px solid var(--line)}
+  .g>div{padding:8px 6px;border-bottom:1px solid var(--line);border-left:1px solid #eee8d6;position:relative;min-height:38px}
+  .g .h{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center;background:#f3efdf}
+  .g .lab{font-weight:700;border-left:none;font-size:13px}
+  .bar2{position:absolute;left:0;right:0;top:9px;height:20px;border-radius:10px;background:var(--lime);border:1px solid #98c03f}
+  .bar2.p{background:var(--pink);border-color:#e56}.bar2.b{background:var(--blue);border-color:#6aa}
+  .dot{position:absolute;top:6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;cursor:help}
+  .tip{position:fixed;z-index:80;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;max-width:260px;pointer-events:none;display:none}
+
+  /* checklist */
+  .ck{list-style:none;margin:0;padding:0}
+  .ck li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+  .ck input{margin-top:5px;width:18px;height:18px;accent-color:var(--green)}
+  .ck .err{display:none;font-family:var(--mono);font-size:12px;color:var(--red);margin-top:3px}
+  .ck li.bad .err{display:block}
+  .ck li.bad span.t{text-decoration:line-through;color:var(--muted)}
+
+  /* chat */
+  .chat{display:flex;flex-direction:column;gap:10px;max-width:760px}
+  .msg{display:flex;gap:10px;align-items:flex-start}
+  .av{width:36px;height:36px;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none;border:1px solid #98c03f}
+  .bub{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15px}
+  .bub b{font-size:13px}.bub time{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+  .bub .ctx{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px}
+
+  /* wall */
+  .wall{columns:3 270px;column-gap:14px}
+  .note{break-inside:avoid;margin:0 0 14px;padding:14px;border-radius:6px;border:1px solid rgba(0,0,0,.08);box-shadow:0 5px 0 rgba(0,0,0,.06);transform:rotate(var(--r,0deg));font-size:15px}
+  .note:nth-child(5n+1){background:#fff3a8}.note:nth-child(5n+2){background:#ffd3e1}.note:nth-child(5n+3){background:#d4f1c0}.note:nth-child(5n+4){background:#cfe6ff}.note:nth-child(5n+5){background:#ffe0c2}
+  .note .who{display:block;margin-top:8px;font-family:var(--mono);font-size:12px;font-weight:700}
+  .note button{margin-top:8px;font-size:12px;padding:3px 9px;box-shadow:none;border-color:rgba(0,0,0,.2);background:rgba(255,255,255,.6)}
+
+  /* org */
+  .org{display:flex;flex-direction:column;align-items:center;gap:0}
+  .ob{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center;font-size:14px}
+  .ob.me{background:var(--lime)}
+  .ob small{display:block;font-family:var(--mono);font-weight:500;font-size:11px;color:var(--muted)}
+  .vl{width:2px;height:22px;background:var(--ink)}
+  .branches{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;position:relative;padding-top:22px;border-top:2px solid var(--ink);margin-top:0}
+  .branches>div{display:flex;flex-direction:column;align-items:center;position:relative}
+  .branches>div:before{content:"";position:absolute;top:-22px;width:2px;height:22px;background:var(--ink)}
+  .kids{display:flex;gap:10px}
+  .kid{background:#ffeaf1;border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:13px;text-align:center}
+
+  /* ooo */
+  .mail{background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15px}
+  .mail .hd{padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .mail .bd{padding:14px}
+  .mail p{margin:0 0 10px}
+
+  footer{padding:50px 0 80px;text-align:center}
+  footer .big{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-.03em}
+  .toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:90;max-width:340px}
+  .toast{background:var(--ink);color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 8px 0 rgba(0,0,0,.15);animation:in .25s}
+  .toast b{color:var(--lime)}
+  @keyframes in{from{transform:translateY(14px);opacity:0}}
+  .conf{position:fixed;top:-30px;font-size:28px;z-index:95;pointer-events:none;animation:fall 3.2s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  @media (max-width:760px){.board{grid-template-columns:repeat(4,240px)}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="logo"><i>💚</i> Heartbeat™</div>
+    <div class="crumb">Marketing / Brand Integration &amp; Ops / Alia / Farewell</div>
+    <div class="spacer"></div>
+    <div class="pill live" id="bpmPill">● 72 BPM</div>
+    <div class="pill">Status: Transitioning</div>
+  </div>
+  <div class="wrap"><nav class="tabs">
+    <a href="#dash">Dashboard</a><a href="#board">Board</a><a href="#deps">Dependencies</a><a href="#plates">Plates</a><a href="#roadmap">Roadmap</a>
+    <a href="#handoff">Transition Doc</a><a href="#isms">Alia-isms</a><a href="#wall">Wall of Love</a><a href="#org">Org Chart</a><a href="#ooo">Auto-Reply</a>
+  </nav></div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">Heartbeat™ · Weekly snapshot · Friday, Dec 11</div>
+    <h1>Alia, you were<br>the <mark>heartbeat</mark>.</h1>
+    <p class="lede">Two years. Every plate in the air. Every team connected. Every question answered, big or small. Everything on one calendar because you built the calendar. We made you a dashboard, the only format you'd approve.</p>
+
+    <div class="ecg-wrap">
+      <div class="ecg-meta"><span>LIVE · ALIA COHAN-FINNERTY · DIRECTOR, BRAND INTEGRATION</span><span><b id="bpm">72</b> BPM · calm, unbothered, 3 kids</span></div>
+      <canvas id="ecg" width="1000" height="150"></canvas>
+    </div>
+    <div class="row">
+      <button class="danger" id="removeBtn">⚠️ Remove Alia from Heartbeat</button>
+      <button class="ghost" id="soundBtn">🔇 Sound off</button>
+      <button class="go" onclick="party()">🎉 Ship it</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="dash">
+    <h2>Dashboard <small>auto-refreshed Fridays, per Alia</small></h2>
+    <p class="sub">Metrics that matter. (Sources are all real. The math is vibes.)</p>
+    <div class="stats">
+      <div class="card stat"><div class="n">1,000</div><div class="l">plates in the air, "most of which no one even knew were in the air"</div><div class="src">source: Tova</div></div>
+      <div class="card stat"><div class="n">2</div><div class="l">years at Function, "which in Function years is roughly two lifetimes"</div><div class="src">source: Tova</div></div>
+      <div class="card stat"><div class="n">3</div><div class="l">kids. Also a team. Also the planning calendar. No PTO taken from any of them.</div><div class="src">source: very reliable</div></div>
+      <div class="card stat"><div class="n">∞</div><div class="l">questions answered, "no matter how big or how small"</div><div class="src">source: Mallory</div></div>
+      <div class="card stat"><div class="n">0s</div><div class="l">time to calm after Alia joins a call: "an immediate calm took over"</div><div class="src">source: Rachel</div></div>
+      <div class="card stat"><div class="n">1</div><div class="l">custom emoji made for the Heartbeat. "No judgement thx."</div><div class="src">source: Alia, 11/23</div></div>
+      <div class="card stat"><div class="n">1</div><div class="l">place for every priority on the road to 10M</div><div class="src">source: the Heartbeat</div></div>
+      <div class="card stat"><div class="n">100%</div><div class="l">of farewell replies include a heart. Several include a crown.</div><div class="src">source: today's thread (vibes)</div></div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board">
+    <h2>Alia's Board <small>drag cards, or tap →</small></h2>
+    <p class="sub">Everything on Alia's plate, organized the way she'd organize it.</p>
+    <div class="board" id="kanban"></div>
+  </section>
+
+  <!-- DEPENDENCIES -->
+  <section id="deps">
+    <h2>Dependency Map <small>hover or click a team</small></h2>
+    <p class="sub">What happens when you remove the connector? Press the red button at the top. We dare you.</p>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div id="nodeinfo">Click a team to see how Alia connects it.</div>
+  </section>
+
+  <!-- PLATES -->
+  <section id="plates">
+    <h2>Plate Juggler <small>mini-game</small></h2>
+    <p class="sub">Keep the plates in the air by clicking them before they fall. Alia's high score is 1,000. Yours will be less. <b>Plates up: <span id="pc">10</span>/10</b> · Best streak: <span id="best">0</span>s</p>
+    <div class="plates" id="plateGrid"></div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <h2>Roadmap <small>Dec '24 → Dec '26</small></h2>
+    <p class="sub">Hover the dots. Bars are continuous, because she never stopped.</p>
+    <div class="card gantt"><div class="g" id="gantt"></div></div>
+  </section>
+
+  <!-- TRANSITION DOC -->
+  <section id="handoff">
+    <h2>Transition Documentation <small>v1 · "in place to support continuity"</small></h2>
+    <p class="sub">Taj says it's in place. Here's the checklist. Try checking things off.</p>
+    <div class="card"><ul class="ck" id="ck"></ul></div>
+  </section>
+
+  <!-- ISMS -->
+  <section id="isms">
+    <h2>Alia-isms <small>#all-of-it</small></h2>
+    <p class="sub">Said by Alia, in Slack, with the receipts. Lightly formatted.</p>
+    <div class="chat" id="chat"></div>
+  </section>
+
+  <!-- WALL -->
+  <section id="wall">
+    <h2>Wall of Love <small>from the team, today</small></h2>
+    <p class="sub">These are real messages from the team. Tap 💚 on whichever hit you hardest. (Alia: that includes yours.)</p>
+    <div class="wall" id="wallGrid"></div>
+  </section>
+
+  <!-- ORG -->
+  <section id="org">
+    <h2>Org Chart <small>as of Dec 11</small></h2>
+    <p class="sub">Direct reports of one Alia Cohan-Finnerty.</p>
+    <div class="card"><div class="org">
+      <div class="ob me">Alia Cohan-Finnerty<small>Director, Brand Integration · queen</small></div>
+      <div class="vl"></div>
+      <div class="branches">
+        <div><div class="ob">Brand Integration &amp; Ops<small>"the best team" (Erin)</small></div></div>
+        <div><div class="ob">Integrated Marketing<small>handed to Erika</small></div></div>
+        <div><div class="ob">The Heartbeat<small>handed to Erika</small></div></div>
+        <div><div class="ob" style="background:#ffeaf1">Home team<small>3 direct reports · no PTO · no Slack</small></div>
+          <div class="vl"></div>
+          <div class="kids"><div class="kid">👶<br>#1</div><div class="kid">👶<br>#2</div><div class="kid">👶<br>#3</div></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- OOO -->
+  <section id="ooo">
+    <h2>Your Out-of-Office <small>drafted by the team</small></h2>
+    <p class="sub">We wrote this for you. It is accurate.</p>
+    <div class="mail">
+      <div class="hd">From: Alia Cohan-Finnerty · Subject: Out of office (indefinitely, for good reasons)</div>
+      <div class="bd">
+        <p>Hi! I'm no longer at Function, but I'm doing great and rooting for you all.</p>
+        <p><b>For Integrated Marketing or the Heartbeat:</b> Erika has interim oversight.<br>
+           <b>For Marketing Ops:</b> Mallory.<br>
+           <b>For any question, big or small:</b> please refer to the transition documentation, which exists, and then try to be as calm as I would have been.</p>
+        <p><b>Is this urgent?</b> It was urgent on Friday. Please update your moments in the Heartbeat before 11am ET Monday.</p>
+        <p>Keep in touch, for real. 💚<br>— Alia</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="big">Long live Alia. 💚</div>
+    <p class="lede" style="margin:12px auto">From the whole marketing team, with love, gratitude, and way more green hearts than strictly necessary. Keep in touch, for real.</p>
+    <p style="font-family:var(--mono);font-size:12px;color:var(--muted)">Assembled by Emma, who is not good at goodbyes. · Heartbeat™ is a trademark of Alia (she built it).</p>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- sound ---------- */
+let ac, soundOn=false;
+function tone(f,d,t='sine',v=.05,when=0){
+  if(!soundOn&&!tone.force)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;
+    o.connect(g);g.connect(ac.destination);const s=ac.currentTime+when;o.start(s);
+    g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d);}catch(e){}
+}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';if(soundOn)tone(660,.15)};
+
+/* ---------- toasts ---------- */
+function toast(html,ms=4200){
+  const t=document.createElement('div');t.className='toast';t.innerHTML=html;$('toasts').appendChild(t);
+  setTimeout(()=>{t.style.opacity=0;t.style.transition='opacity .4s';setTimeout(()=>t.remove(),400)},ms);
+}
+setTimeout(()=>toast("🔔 <b>Friday heartbeat check-in.</b> Before you sign off today, please update your moments in the Heartbeat. Monday's snapshot is taken at 11am ET."),1800);
+setTimeout(()=>toast("📅 <b>New event:</b> Alia's farewell. Captains: everyone. Status: green."),7500);
+
+/* ---------- ECG ---------- */
+const cv=$('ecg'),cx=cv.getContext('2d');
+let flat=false, bpm=72, t0=0, pts=[];
+function wave(p){ // p in 0..1 across one beat
+  const g=(c,w,h)=>h*Math.exp(-Math.pow((p-c)/w,2));
+  return g(.18,.035,.18)+ -g(.30,.012,.22)+ g(.33,.014,1)+ -g(.36,.014,.35)+ g(.60,.06,.28);
+}
+let phase=0,last=performance.now(),x=0,beeped=false;
+function draw(now){
+  const dt=(now-last)/1000;last=now;
+  const w=cv.width,h=cv.height;
+  const speed=190; // px/s
+  const beatPx=speed*(60/bpm);
+  const steps=Math.max(1,Math.round(dt*speed));
+  for(let i=0;i<steps;i++){
+    x=(x+1)%w;
+    phase=(phase+1/beatPx)%1;
+    const y=flat?0:wave(phase);
+    pts[x]=h*.62-y*h*.52;
+    if(!flat&&phase<.01&&!beeped){beeped=true;tone(880,.05,'sine',.03)}
+    if(phase>.05)beeped=false;
+  }
+  cx.fillStyle='#0b1f17';cx.fillRect(0,0,w,h);
+  cx.strokeStyle='rgba(120,200,150,.12)';cx.lineWidth=1;
+  for(let gx=0;gx<w;gx+=40){cx.beginPath();cx.moveTo(gx,0);cx.lineTo(gx,h);cx.stroke()}
+  for(let gy=0;gy<h;gy+=30){cx.beginPath();cx.moveTo(0,gy);cx.lineTo(w,gy);cx.stroke()}
+  cx.strokeStyle=flat?'#ff6b6b':'#c9f26b';cx.lineWidth=2.5;cx.shadowColor=flat?'#f55':'#9f6';cx.shadowBlur=8;
+  cx.beginPath();let started=false;
+  for(let i=0;i<w;i++){
+    if(i>x&&i<x+22){started=false;continue}
+    if(pts[i]===undefined)continue;
+    if(!started){cx.moveTo(i,pts[i]);started=true}else cx.lineTo(i,pts[i]);
+  }
+  cx.stroke();cx.shadowBlur=0;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+function setAlive(alive){
+  flat=!alive;
+  $('bpm').textContent=alive?'72':'--';
+  const p=$('bpmPill');p.textContent=alive?'● 72 BPM':'■ NO SIGNAL';p.className='pill '+(alive?'live':'dead');
+  $('mapwrap').classList.toggle('broken',!alive);
+  $('removeBtn').textContent=alive?'⚠️ Remove Alia from Heartbeat':'↩️ Undo (⌘Z)';
+  $('removeBtn').className=alive?'danger':'go';
+}
+$('removeBtn').onclick=()=>{
+  if(!flat){
+    setAlive(false);
+    tone.force=true;tone(440,1.4,'sine',.06);tone.force=false;
+    toast("🚨 <b>Error:</b> every team lost its connector. 1,000 plates now unsupervised. Please undo.",6000);
+    $('deps').scrollIntoView({behavior:'smooth'});
+  }else{
+    setAlive(true);tone(660,.12,'triangle',.07);tone(880,.2,'triangle',.07,.12);
+    toast("💚 <b>Restored.</b> The org exhales.");
+  }
+};
+function party(){
+  for(let i=0;i<30;i++)setTimeout(()=>{
+    const c=document.createElement('div');c.className='conf';c.textContent=rnd(['💚','✨','🐝','🎉','👑','💚']);
+    c.style.left=Math.random()*96+'vw';c.style.animationDuration=(2.4+Math.random()*2)+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),5200);
+  },i*90);
+  tone(523,.1,'triangle',.07);tone(659,.1,'triangle',.07,.1);tone(784,.2,'triangle',.07,.2);
+  toast("🚀 <b>Shipped.</b> Alia, you have been marked Done (of Function), and Just Getting Started (of everything else).");
+}
+
+/* ---------- Kanban ---------- */
+const cols=['Backlog','In progress','In review','Shipped'];
+const tickets=[
+  {id:'ALIA-001',t:'Establish the marketing operating model',c:3,tag:'shipped',cls:''},
+  {id:'ALIA-002',t:'Build integrated planning capabilities',c:3,tag:'shipped',cls:''},
+  {id:'ALIA-003',t:'Build and coach the Brand Integration & Ops team',c:3,tag:'highlight of my time here',cls:'p'},
+  {id:'ALIA-004',t:'Launch the GTM Heartbeat: one place for every priority on the road to 10M',c:3,tag:'11/23 · custom emoji included',cls:'b'},
+  {id:'ALIA-005',t:'Friday heartbeat check-ins (update your moments!)',c:1,tag:'recurring · forever',cls:'y'},
+  {id:'ALIA-006',t:'Find the answer to any question, big or small',c:1,tag:'always in progress',cls:''},
+  {id:'ALIA-007',t:'Be the bridge between every team',c:1,tag:'P0',cls:'p'},
+  {id:'ALIA-008',t:'Raise 3 humans (concurrent)',c:1,tag:'P0 · no sprint ends',cls:'p'},
+  {id:'ALIA-009',t:'Swarm the latest video 🐝 (more bee activity to come)',c:2,tag:'bzzz',cls:'y'},
+  {id:'ALIA-010',t:'Feedback as a mum on the hooks',c:2,tag:'hook #1 wins',cls:'b'},
+  {id:'ALIA-404',t:'Replace Alia',c:0,tag:'blocked: no equivalent found',cls:'p'},
+  {id:'ALIA-011',t:'Next adventure',c:0,tag:'unscoped · boundless',cls:''}
+];
+function renderBoard(){
+  const k=$('kanban');k.innerHTML='';
+  cols.forEach((name,ci)=>{
+    const col=document.createElement('div');col.className='col';col.dataset.c=ci;
+    col.innerHTML=`<h3><span>${name}</span><span>${tickets.filter(t=>t.c===ci).length}</span></h3>`;
+    col.ondragover=e=>{e.preventDefault();col.classList.add('over')};
+    col.ondragleave=()=>col.classList.remove('over');
+    col.ondrop=e=>{e.preventDefault();col.classList.remove('over');move(e.dataTransfer.getData('text'),ci)};
+    tickets.filter(t=>t.c===ci).forEach(t=>{
+      const d=document.createElement('div');d.className='tk';d.draggable=true;d.id='tk-'+t.id;
+      d.innerHTML=`<div class="id">${t.id}</div>${t.t}<br><span class="tag ${t.cls}">${t.tag}</span><button class="mv" title="Move right">→</button>`;
+      d.ondragstart=e=>e.dataTransfer.setData('text',t.id);
+      d.querySelector('.mv').onclick=()=>move(t.id,(t.c+1)%4);
+      col.appendChild(d);
+    });
+    k.appendChild(col);
+  });
+}
+function move(id,to){
+  const t=tickets.find(x=>x.id===id);if(!t)return;
+  if(id==='ALIA-404'&&to===3){
+    renderBoard();const el=$('tk-ALIA-404');el.classList.add('shake');
+    toast("❌ <b>Cannot ship ALIA-404.</b> Dependency 'Alia' not found. Task has been returned to Backlog.");
+    tone.force=true;tone(200,.3,'square',.05);tone.force=false;return;
+  }
+  t.c=to;renderBoard();
+  if(id==='ALIA-008'&&to===3)toast("🥹 Marked shipped. (It never ships. Please move it back.)");
+}
+renderBoard();
+
+/* ---------- Dependency map ---------- */
+const nodes=[
+  {n:'Brand',x:130,y:70,i:'Brand: keeps the "why" and the "when" in the same room.'},
+  {n:'Creative',x:350,y:40,i:'Creative: "such a support to the creative team and your impact will always be felt." (Jamie)'},
+  {n:'Social',x:570,y:40,i:'Social: swarmed, bee-d, and calendared.'},
+  {n:'Partnerships',x:780,y:70,i:'Partnerships: one calendar, zero collisions. Mostly.'},
+  {n:'Performance',x:90,y:230,i:'Performance: always sees the plan before the plan ships.'},
+  {n:'Comms / PR',x:810,y:230,i:'Comms / PR: Heartbeat shows what is coming before the press does.'},
+  {n:'Ops',x:150,y:390,i:'Marketing Ops: Mallory, forever in sync with Alia.'},
+  {n:'Product Marketing',x:360,y:420,i:'Product Marketing: the newest to the pod, already on the calendar.'},
+  {n:'Leadership',x:570,y:420,i:'Leadership: "established our marketing operating model" (Taj)'},
+  {n:'Everyone Else',x:770,y:390,i:'Everyone else: "Alia!!!" is the first thing they said.'}
+];
+(function(){
+  const s=$('map');let h='';const cxn=450,cyn=230;
+  nodes.forEach(n=>{h+=`<line class="edge" x1="${cxn}" y1="${cyn}" x2="${n.x}" y2="${n.y}"/>`});
+  h+=`<g class="node alia" id="aliaNode"><rect x="${cxn-80}" y="${cyn-26}" width="160" height="52"/><text x="${cxn}" y="${cyn+5}">💚 Alia</text></g>`;
+  nodes.forEach((n,i)=>{h+=`<g class="node" data-i="${i}"><rect x="${n.x-62}" y="${n.y-20}" width="124" height="40"/><text x="${n.x}" y="${n.y+5}">${n.n}</text></g>`});
+  s.innerHTML=h;
+  s.querySelectorAll('.node[data-i]').forEach(g=>{
+    g.onclick=()=>{const n=nodes[+g.dataset.i];$('nodeinfo').textContent=$('mapwrap').classList.contains('broken')?`${n.n}: ⚠️ connection lost. Please restore Alia.`:n.i};
+  });
+})();
+
+/* ---------- Plates ---------- */
+(function(){
+  const grid=$('plateGrid');const N=10;const P=[];let streakStart=Date.now(),best=0;
+  for(let i=0;i<N;i++){
+    const d=document.createElement('div');d.className='plate';
+    d.innerHTML=`<div class="e" style="--w:${.6+Math.random()*.9}s">🍽️</div><div class="m"><i></i></div><small>${rnd(['Q1 plan','Heartbeat','offsite','budget','launch','review','OKRs','handoff','shoot','sync','kids','swarm'])}</small>`;
+    const p={el:d,v:100,rate:3+Math.random()*7,down:false};
+    d.onclick=()=>{if(p.down)return;p.v=100;tone(500+Math.random()*300,.05,'triangle',.04)};
+    P.push(p);grid.appendChild(d);
+  }
+  setInterval(()=>{
+    let up=0;
+    P.forEach(p=>{
+      if(!p.down){
+        p.v-=p.rate*.25;
+        if(p.v<=0){p.down=true;p.el.classList.add('fell');p.el.querySelector('.e').textContent='💥';streakStart=Date.now();
+          setTimeout(()=>{p.down=false;p.v=100;p.el.classList.remove('fell');p.el.querySelector('.e').textContent='🍽️'},2200)}
+      }
+      const bar=p.el.querySelector('.m i');bar.style.width=Math.max(p.v,0)+'%';bar.style.background=p.v>55?'#1f6f4a':p.v>25?'#e0a800':'#e5484d';
+      if(!p.down)up++;
+    });
+    $('pc').textContent=up;
+    const s=Math.floor((Date.now()-streakStart)/1000);if(up===N&&s>best){best=s;$('best').textContent=best}
+  },250);
+})();
+
+/* ---------- Gantt ---------- */
+(function(){
+  const q=["Q4 '24","Q1 '25","Q2 '25","Q3 '25","Q4 '25","Q1 '26","Q2 '26","Q3 '26","Q4 '26"];
+  const g=$('gantt');let h='<div class="h" style="text-align:left">Workstream</div>'+q.map(x=>`<div class="h">${x}</div>`).join('');
+  const rows=[
+    ['Marketing operating model',  'bar2',[0,8]],
+    ['Integrated planning',        'bar2 b',[0,8]],
+    ['Brand Integration & Ops team','bar2 p',[0,8]],
+    ['Being the glue (never ends)','bar2',[0,8]]
+  ];
+  rows.forEach(r=>{h+=`<div class="lab">${r[0]}</div>`;for(let i=0;i<9;i++){h+=`<div>${i===r[2][0]?`<div class="bar2 ${r[1].replace('bar2 ','')}" style="width:calc(${(r[2][1]-r[2][0]+1)*100}% + ${(r[2][1]-r[2][0])*1}px)"></div>`:''}</div>`}});
+  // milestones row
+  const ms=[
+    [0,'🌱','Dec 2024: Alia joins. Function gets 3% calmer.'],
+    [2,'📚','May 2025: Long Live Moms. (Rachel remembers the shoot.)'],
+    [8,'🐝','Nov 18, 2026: "LET\'S SWARM OUR LATEST VIDEO!"'],
+    [8,'💚','Nov 23, 2026: GTM Heartbeat goes live. Custom emoji included.'],
+    [8,'🎬','Dec 4, 2026: Maria Menounos campaign goes live (credited).'],
+    [8,'👋','Dec 11, 2026: Last day. Green hearts forever.']
+  ];
+  h+='<div class="lab">Milestones</div>';
+  for(let i=0;i<9;i++){
+    const here=ms.filter(m=>m[0]===i);
+    h+=`<div>${here.map((m,k)=>`<span class="dot" style="left:${4+k*26}px" data-tip="${m[2].replace(/"/g,'&quot;')}">${m[1]}</span>`).join('')}</div>`;
+  }
+  g.innerHTML=h;
+  const tip=$('tip');
+  g.querySelectorAll('.dot').forEach(d=>{
+    d.onmouseenter=e=>{tip.textContent=d.dataset.tip;tip.style.display='block'};
+    d.onmousemove=e=>{tip.style.left=Math.min(e.clientX+12,innerWidth-280)+'px';tip.style.top=(e.clientY+14)+'px'};
+    d.onmouseleave=()=>tip.style.display='none';
+    d.onclick=()=>toast(d.dataset.tip);
+  });
+})();
+
+/* ---------- Checklist ---------- */
+(function(){
+  const items=[
+    ['Learn where every plate is.','404: 1,000 plates found. 997 are not in any doc.'],
+    ['Understand the Heartbeat (view-only for most, editors are functional leads).','Passed. Please also learn why there is a custom emoji.'],
+    ['Replicate the calm that happens when Alia joins a call.','Error: not transferable.'],
+    ['Answer every question, big or small.','Error: requires a big brain and a bigger heart.'],
+    ['Be the bridge between all teams.','Error: bridge capacity exceeded. Please hire a bridge.'],
+    ['Remember to ask "is this ladder-ing to one plan?"','Done, but it sounds weirder when you say it.'],
+    ['Send the Friday heartbeat check-in.','Scheduled. Reminder: Monday snapshot is 11am ET.']
+  ];
+  const ul=$('ck');
+  items.forEach(it=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<input type="checkbox"><div><span class="t">${it[0]}</span><div class="err">${it[1]}</div></div>`;
+    li.onclick=e=>{const cb=li.querySelector('input');if(e.target!==cb)cb.checked=!cb.checked;li.classList.toggle('bad',cb.checked);if(cb.checked)tone(300,.1,'square',.03)};
+    ul.appendChild(li);
+  });
+})();
+
+/* ---------- Alia-isms ---------- */
+(function(){
+  const m=[
+    ['"feedback as a mum: my favorite hook option is #1. #2 is a little handmaids tale if you don\'t listen past the first second."','#maria-menounos-shoot · Dec 7'],
+    ['"sorry just realizing i\'m super late to the party here"','Said while being the earliest to every party that mattered'],
+    ['"yes I made a custom emoji for this project, no judgement thx"','On the Heartbeat · Nov 23'],
+    ['"LET\'S 🐝 SWARM 🐝 OUR LATEST VIDEO! ... more bee activity to come."','#marketing-full-team · Nov 18'],
+    ['"are they gonna chain us to our desks?!"','#witches · Dec 7, re: Apple IDs'],
+    ['"a gift and a curse simultaneously"','#witches · Dec 7'],
+    ['"I dont wanna have to pick up my PHONE"','#witches · Dec 7'],
+    ['"I think today is just step 1"','Her answer to everything · Dec 7'],
+    ['"unaided is like 2% right?"','Annual planning DM · Dec 4'],
+    ['"Friday heartbeat check-in. Before you sign off today, please update your moments..."','#gtm-heartbeat · every Friday'],
+    ['"TY for all of the inputs so far. Excited to continue building this together."','Heartbeat launch · Nov 23'],
+    ['"THIS IS INCREDIBLE"','On Gabi\'s farewell page · today. (Meta.)'],
+    ['"Keep in touch, for real. 💚"','Her goodbye · today']
+  ];
+  const c=$('chat');
+  m.forEach(x=>{
+    const d=document.createElement('div');d.className='msg';
+    d.innerHTML=`<div class="av">A</div><div class="bub"><b>Alia</b><time>Slack</time><div>${x[0]}</div><span class="ctx">${x[1]}</span></div>`;
+    c.appendChild(d);
+  });
+})();
+
+/* ---------- Wall ---------- */
+(function(){
+  const notes=[
+    ['You filled every gap, saw around every corner, somehow juggled 1000 plates (most of which no one even knew were in the air) and managed to be effortlessly charming and beautiful through all of it. Like HOW.','Tova'],
+    ['our team\'s literal heartbeat!!!','Teagan'],
+    ['Every time I\'d get on a call with you or you\'d join a project it was like an immediate calm took over.','Rachel'],
+    ['always tackling things head-on, leading with empathy, and finding the answer to any question no matter how big or how small.','Mallory'],
+    ['The key player! What a pleasure. The bridge!','Nick'],
+    ['You are one of ONE. A true connector and cross functional whisperer.','Emma'],
+    ['Not sure what I would have done without you during Mat Leave. I\'m forever grateful to you for that time. And in work, you have such a big brain, are a tremendous leader.','Mary'],
+    ['The way that crossing paths with Alia LITERALLY CHANGED MY LIFE. You are simply the best queen. Green hearts forever!','Heidi'],
+    ['So grateful for you bringing me onto the team... thank you for everything (including building the best team).','Erin'],
+    ['i literally missed you too much when you were on maternity leave','Cameron'],
+    ['You\'re an absolute queen... You bring so much brilliance and joy to everything you do.','Hong-Phi'],
+    ['It\'s hard to imagine Function without you.','Annabeth'],
+    ['Thank you for everything you\'ve done to shape Function into what it is today. Best of luck on your next chapter queen.','Kylie'],
+    ['You have been such a support to the creative team and your impact will always be felt.','Jamie'],
+    ['WE ARE SO LUCKY!!!!!!!','Sophia'],
+    ['so so very thankful for you and your leadership!!','Christine'],
+    ['Cannot wait to see what you go and do next. Long live, Alia!','Arielle'],
+    ['Long live Alia','Erika'],
+    ['Alia has played an instrumental role in building and scaling the organization... establishing our marketing operating model and integrated planning capabilities.','Taj']
+  ];
+  const w=$('wallGrid');
+  notes.forEach((n,i)=>{
+    const d=document.createElement('div');d.className='note';d.style.setProperty('--r',((i*37%7)-3)*.5+'deg');
+    let c=0;
+    d.innerHTML=`"${n[0]}"<span class="who">— ${n[1]}</span><button>💚 <span>0</span></button>`;
+    d.querySelector('button').onclick=function(){c++;this.querySelector('span').textContent=c;tone(500+c*40,.08,'triangle',.05)};
+    w.appendChild(d);
+  });
+})();
+</script>
+</body>
+</html>
